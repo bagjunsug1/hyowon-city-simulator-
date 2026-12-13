@@ -7,7 +7,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 # =====================================================================
-# 1. 페이지 설정 및 다크 테마 커스텀 CSS
+# 1. 페이지 설정 및 라이트 테마 커스텀 CSS
 # =====================================================================
 st.set_page_config(
     page_title="효원시 운영 시뮬레이터 | 8대 시스템 자율 성장 도시",
@@ -23,16 +23,16 @@ st.markdown(
 
     html, body, [class*="css"] {
         font-family: 'Noto Sans KR', sans-serif;
-        background-color: #10131A;
-        color: #F1F5F9;
+        background-color: #FFFFFF;
+        color: #202938;
     }
     .stApp {
-        background-color: #10131A;
-        color: #F1F5F9;
+        background-color: #FFFFFF;
+        color: #202938;
     }
     section[data-testid="stSidebar"] {
-        background-color: #161A24 !important;
-        border-right: 1px solid #272F42;
+        background-color: #F4F6FA !important;
+        border-right: 1px solid #DCE2EA;
     }
     .block-container {
         padding-top: 1.2rem !important;
@@ -42,8 +42,8 @@ st.markdown(
 
     /* 상단 KPI 카드 */
     .kpi-card {
-        background: #1B2130;
-        border: 1px solid #2A3348;
+        background: #FFFFFF;
+        border: 1px solid #DCE2EA;
         border-radius: 14px;
         padding: 14px 16px;
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
@@ -54,7 +54,7 @@ st.markdown(
         align-items: center;
         font-size: 12px;
         font-weight: 600;
-        color: #CBD5E1;
+        color: #526071;
     }
     .kpi-value {
         font-family: 'JetBrains Mono', monospace;
@@ -65,7 +65,7 @@ st.markdown(
     .kpi-bar-bg {
         width: 100%;
         height: 6px;
-        background: #283146;
+        background: #E5EAF1;
         border-radius: 999px;
         margin-top: 8px;
         overflow: hidden;
@@ -106,14 +106,14 @@ st.markdown(
 
     /* 패널 카드 */
     .panel-box {
-        background: #171B26;
-        border: 1px solid #272F42;
+        background: #FFFFFF;
+        border: 1px solid #DCE2EA;
         border-radius: 14px;
         padding: 16px;
     }
     .sub-card {
-        background: #121620;
-        border: 1px solid #252D40;
+        background: #F7F9FC;
+        border: 1px solid #E1E6EE;
         border-radius: 12px;
         padding: 12px 14px;
         margin-bottom: 8px;
@@ -900,7 +900,7 @@ def build_isometric_map_html(sim: dict) -> str:
       <meta charset="UTF-8" />
       <style>
         * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans KR', sans-serif; }}
-        body {{ background: #131722; color: #F1F5F9; overflow: hidden; }}
+        body {{ background: #131722; color: #202938; overflow: hidden; }}
         #wrap {{
           position: relative;
           width: 100%;
@@ -925,7 +925,7 @@ def build_isometric_map_html(sim: dict) -> str:
           pointer-events: none;
         }}
         .legend-title {{ font-weight: 800; color: #F8FAFC; margin-bottom: 4px; font-size: 12px; }}
-        .leg-row {{ display: flex; align-items: center; gap: 7px; color: #CBD5E1; }}
+        .leg-row {{ display: flex; align-items: center; gap: 7px; color: #526071; }}
         .swatch {{ width: 11px; height: 11px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,0.35); }}
         .clock-badge {{
           position: absolute;
@@ -993,7 +993,7 @@ def build_isometric_map_html(sim: dict) -> str:
         <div id="tooltip">
           <div id="ttTitle" style="font-weight:800;color:#FFFFFF;margin-bottom:2px;"></div>
           <div id="ttZone" style="font-size:11px;color:#38BDF8;font-weight:700;margin-bottom:3px;"></div>
-          <div id="ttDesc" style="font-size:11px;color:#CBD5E1;"></div>
+          <div id="ttDesc" style="font-size:11px;color:#526071;"></div>
         </div>
 
         <div class="ai-card" id="aiOverlay"></div>
@@ -1218,7 +1218,7 @@ def build_isometric_map_html(sim: dict) -> str:
           ctx.stroke();
 
           // 1단 대리석 좌대
-          drawBox(cx, cy + 3, tw * 0.92, th * 0.92, 7, '#F1F5F9', '#CBD5E1', '#94A3B8');
+          drawBox(cx, cy + 3, tw * 0.92, th * 0.92, 7, '#202938', '#526071', '#64748B');
           // 2단 클래식 브릭·골드 타워 몸체
           drawBox(cx, cy - 4, tw * 0.62, th * 0.62, 26, '#F59E0B', '#D97706', '#B45309', 'rgba(254,249,195,0.8)');
           // 3단 시계실 상부
@@ -1405,7 +1405,7 @@ def build_isometric_map_html(sim: dict) -> str:
               else if (cell.kind === 'res') {{
                 // 주거 지구: 아이보리 벽체 + 붉은 테라코타 박공지붕
                 const bh = 9 + cell.lv * 8;
-                drawBox(x, y, L.tw * 0.58, L.th * 0.58, bh, '#F8FAFC', '#E2E8F0', '#94A3B8', winLit);
+                drawBox(x, y, L.tw * 0.58, L.th * 0.58, bh, '#F8FAFC', '#E2E8F0', '#64748B', winLit);
                 drawPitchedRoof(x, y, L.tw * 0.62, L.th * 0.62, bh, 8, '#EF4444', '#B91C1C');
               }}
               else if (cell.kind === 'com') {{
@@ -1455,7 +1455,7 @@ def build_isometric_map_html(sim: dict) -> str:
               }}
               else if (cell.kind === 'hospital') {{
                 // 종합병원 랜드마크 (화이트 + 레드 크로스)
-                drawBox(x, y, L.tw * 0.66, L.th * 0.66, 26, '#FFFFFF', '#E2E8F0', '#CBD5E1', winLit);
+                drawBox(x, y, L.tw * 0.66, L.th * 0.66, 26, '#FFFFFF', '#E2E8F0', '#526071', winLit);
                 ctx.fillStyle = '#EF4444';
                 ctx.fillRect(x - 4, y - 28, 8, 2.6);
                 ctx.fillRect(x - 1.3, y - 30.7, 2.6, 8);
@@ -1590,8 +1590,8 @@ with st.sidebar:
     st.markdown(
         f"""<div style='text-align:center;padding-bottom:8px;'>
         <span style='color:#34D399;font-size:11px;font-weight:800;'>● 8-SYSTEM AUTONOMOUS ENGINE</span>
-        <h2 style='margin:6px 0;color:#FFFFFF;font-size:21px;'>효원시 운영 시뮬레이터</h2>
-        <div style='font-size:12px;color:#94A3B8;'>현재: <b>{sim['year']}년 ({sim['turn']}년차)</b> · Gini {sim['gini']:.3f}</div></div>""",
+        <h2 style='margin:6px 0;color:#202938;font-size:21px;'>효원시 운영 시뮬레이터</h2>
+        <div style='font-size:12px;color:#64748B;'>현재: <b>{sim['year']}년 ({sim['turn']}년차)</b> · Gini {sim['gini']:.3f}</div></div>""",
         unsafe_allow_html=True,
     )
     a, b = st.columns([2, 1])
@@ -1656,7 +1656,7 @@ kpi_values = [
 ]
 for col, (label, value, sub) in zip(kpis, kpi_values):
     with col:
-        st.markdown(f"<div class='kpi-card'><div class='kpi-header'>{label}</div><div class='kpi-value'>{value}</div><div style='color:#94A3B8;font-size:11px;margin-top:4px'>{sub}</div></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='kpi-card'><div class='kpi-header'>{label}</div><div class='kpi-value'>{value}</div><div style='color:#64748B;font-size:11px;margin-top:4px'>{sub}</div></div>", unsafe_allow_html=True)
 
 st.markdown("### 🗺️ 효원시 도시 전경")
 map_col, map_side = st.columns([3, 1])
